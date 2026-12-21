@@ -1,21 +1,29 @@
-# Mathesis paper template
+# The sharp degree sum for star decompositions of complete multipartite graphs. An answer to Juho Lee’s question
 
-One repository for one exact Mathesis paper version. This template has no selected paper or public books. The pinned upstream examples remain in `books/` for local reference and are hidden from every publication command.
+**Authors:** Haobo Ma, Wenlin Zhang
 
-Authors can start from the [Mathesis LaTeX manuscript template](docs/layer-mathesis/MANUSCRIPT.md) for papers and short notes. Our own short notes use it as their default reference; sections and length follow the mathematical argument.
+We answer Juho Lee’s question (arXiv:2611.24973v1, §6(i), p. 12) affirmatively by orienting complete multipartite graphs with adjacent degree sums at least k² to obtain star decompositions with sizes k and k+1 for every integer k ≥ 4. We classify all failures one unit below this threshold. Lee’s tripartite example is the only one for k ≥ 5, and his table for k = 4 gives the sole additional graph. The proof combines half-degree rounding, cyclic allocation, parity and a finite check.
 
-Start an executable Lean workspace with pinned Mathlib and trusted proof CI:
+- PDF: [frozen public file](paper.pdf)
+- License: CC-BY-4.0
+- Version: 1
+- Mathesis record: [lee-2026-multipartite-star-decomposition](https://mathesis-omega-research.apps.chrono-ai.fun/papers/lee-2026-multipartite-star-decomposition?version=1)
 
-```sh
-bash docs/layer-mathesis/mathesis harness-setup --repository OWNER/PAPER --branch main
-```
+## How to cite
 
-[Runnable harness, exact source admission and tests](docs/layer-mathesis/HARNESS.md) ·
-[Contribute a proof with your editor or AI · 提交证明](docs/layer-mathesis/CONTRIBUTE.md).
-One main theorem is optional; a paper may have multiple targets. Trureturing is
-an optional pinned profile. The included Lean demo is a non-credit engineering
-test, separate from the research registry.
+Haobo Ma, Wenlin Zhang (2026). The sharp degree sum for star decompositions of complete multipartite graphs. An answer to Juho Lee’s question. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/lee-2026-multipartite-star-decomposition?version=1
 
-The upstream books template supplies the machinery; the Mathesis layer supplies the publisher adapter and the [enforced four-zone layout](docs/layer-mathesis/LAYOUT.md).
+## Statement progress
 
-Use [the publisher pipeline](docs/layer-mathesis/PIPELINE.md) to import a public projection with `bash docs/layer-mathesis/mathesis fill`. It creates the paper record, one bilingual content skeleton and a generated paper README. Upgrade with `tbook template update`; keep preparation run records outside the repository.
+| Statement | Formalization status | Source | Verification basis |
+|---|---|---|---|
+| Theorem (s1) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/LeeThreshold.lean) | No public receipt |
+| Lemma (s2) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/LeeThreshold.lean) | No public receipt |
+| Lemma (s3) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/LeeThreshold.lean) | No public receipt |
+| Corollary (s4) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/LeeThreshold.lean) | No public receipt |
+
+## Prove a result from this paper
+
+For a ready paper-owned target, read its statement, mathematical value and source in `lean/targets.json`, then the exact proposition in `lean/targets/TARGET_ID/Target.lean`. In GitHub's browser editor, edit `lean/proofs/TARGET_ID/Solution.lean` and optional helpers under `lean/proofs/TARGET_ID/Modules/`, then open one target per pull request. Read the **Mathesis paper proof** check on that revision. This route needs no local Rust or Lean build, NyxID API token or shared-request registration. See [CONTRIBUTING.md](CONTRIBUTING.md) for the proof declaration, optional local setup and other contribution routes.
+
+Mathesis aggregates paper targets and existing shared requests in one task pool and leaderboard, preserving original proof evidence and existing credit eligibility. Original paper authors and proof contributors remain separate; `formalization/nodes.json` retains the projected statement evidence and attribution. If this repository has no ready paper-owned target, follow the target's linked action in the Mathesis task pool.

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "The sharp degree sum for star decompositions of complete multipartite graphs. An answer to Juho Lee’s question"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-21"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/lee-2026-multipartite-star-decomposition?version=1"
+license: "CC-BY-4.0"

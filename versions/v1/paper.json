@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 86764,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "0e7a656baf7fbce3995eaf543c714d50858938877ae1f564e109f0979e5df9dd",
+      "sha256": "0e7a656baf7fbce3995eaf543c714d50858938877ae1f564e109f0979e5df9dd"
+    },
+    "source": {
+      "bytes": 10390,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "dbe9861f9eaa4476bef06570451a186ed652778e56f03929410b2166db91756e",
+      "sha256": "dbe9861f9eaa4476bef06570451a186ed652778e56f03929410b2166db91756e"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer Juho Lee’s question (arXiv:2611.24973v1, §6(i), p. 12) affirmatively by orienting complete multipartite graphs with adjacent degree sums at least k² to obtain star decompositions with sizes k and k+1 for every integer k ≥ 4. We classify all failures one unit below this threshold. Lee’s tripartite example is the only one for k ≥ 5, and his table for k = 4 gives the sole additional graph. The proof combines half-degree rounding, cyclic allocation, parity and a finite check.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "f6d6a7e11b5d914e9591a32f5f6f939bc32496c7",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/LeeThreshold.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 86764,
+      "sha256": "0e7a656baf7fbce3995eaf543c714d50858938877ae1f564e109f0979e5df9dd",
+      "url": "/api/v1/collected-papers/lee-2026-multipartite-star-decomposition/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-21T19:07:46.218203331Z",
+    "record": "lee-2026-multipartite-star-decomposition",
+    "repository_name": "10.5281-zenodo.25496299-the-sharp-degree-sum-for-star-decompositions-of-complete-multipartite",
+    "source": {
+      "bytes": 10390,
+      "sha256": "dbe9861f9eaa4476bef06570451a186ed652778e56f03929410b2166db91756e",
+      "url": "/api/v1/collected-papers/lee-2026-multipartite-star-decomposition/files/source?version=1"
+    },
+    "title": "The sharp degree sum for star decompositions of complete multipartite graphs. An answer to Juho Lee’s question",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-21T19:07:46.218203331Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "lee-2026-multipartite-star-decomposition"
+  }
+}

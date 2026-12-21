@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The sharp degree sum for star decompositions of complete multipartite graphs. An answer to Juho Lee's question},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Orientations and star decompositions; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The sharp degree sum for star decompositions of complete multipartite graphs\\[3pt]
+\large An answer to Juho Lee's question}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Juho Lee's question (arXiv:2611.24973v1, \S6(i), p.~12)
+affirmatively by orienting complete multipartite graphs with adjacent degree
+sums at least $k^2$ to obtain star decompositions with sizes $k$ and $k+1$
+for every integer $k\ge4$. We classify all failures one unit below this
+threshold. Lee's tripartite example is the only one for $k\ge5$, and his
+table for $k=4$ gives the sole additional graph. The proof combines
+half-degree rounding, cyclic allocation, parity and a finite check.
+\end{abstract}
+
+\section{The threshold}
+For a finite simple graph $G$ with an edge let
+$\sigma(G)=\min_{uv\in E(G)}(\deg u+\deg v)$.
+A star $K_{1,j}$ has $j$ edges with a common centre.
+The first of Lee's further questions \cite[\S6(i), p.~12]{Lee} is
+\begin{quote}
+\textquotedblleft Does $\sigma(G)\ge k^2$ guarantee a $\{K_{1,k},K_{1,k+1}\}$-decomposition
+for every complete multipartite graph when $k\ge4$?''
+\end{quote}
+The answer is yes. We can lower the bound by one if we exclude two
+examples from Lee's Proposition~4.6 and Table~2 \cite[pp.~10 and 8]{Lee}.
+
+\begin{theorem}\label{main}
+Let $k\ge4$ be an integer and $G$ a finite simple complete multipartite
+graph with at least one edge. If every edge joins vertices whose degrees
+sum to at least $k^2-1$, then its edges can be partitioned into stars
+of $k$ or $k+1$ edges, with exactly the following exceptions up to
+isomorphism, specified by their part sizes
+\[
+ K_{k(k-1)-1,k-2,1}\quad(k\ge4),\qquad K_{10,1,1,1}\quad(k=4).
+\]
+Both have minimum adjacent degree sum $k^2-1$.
+\end{theorem}
+
+Lee proved the multipartite bound for $k=3$ by extending a decomposition
+on a union of whole parts \cite[Lemma 4.3 and Theorem 4.5]{Lee}.
+The extension works once every added vertex has at least $C=k(k-1)$
+earlier neighbours. For larger $k$ the degree-sum hypothesis allows
+graphs of order close to $k^2/2$, too small even to start that extension.
+We use the edges across each cut to absorb rounding errors in a prescribed
+outdegree sequence.
+
+Fix an integer $k\ge4$ and write $S=\{ik+j(k+1):i,j\in\mathbb Z_{\ge0}\}$. Orienting each star
+away from its centre gives outdegrees in $S$. Conversely, group the
+outgoing edges at each vertex according to such a representation
+\cite[Lemma 3.1]{Lee}. This also gives the empty partition for edgeless graphs.
+For $x=qk+r$, $0\le r<k$, we have $x\in S$ exactly when $r\le q$.
+Indeed the number of larger stars must be congruent to $r$ modulo $k$,
+and $r$ larger and $q-r$ smaller stars suffice when $q\ge r$.
+Thus every integer from $C-k$ onwards belongs to $S$ except $C-1$.
+
+\section{Choosing scores}
+Call the outdegree a vertex's score. Write $e(X)$ for the number of
+edges inside $X$, and $\partial X$ for its edge cut.
+We use the prescribed-score criterion of Hakimi \cite{Hakimi}.
+For complete multipartite graphs it is Moon's Theorem~1
+\cite[pp.~51--52, (1)--(2)]{Moon}.
+A graph with $m$ edges admits the desired orientation exactly when
+there are scores $s_v\in S$ with
+\begin{equation}\label{flow}
+ \sum_v s_v=m,\qquad \sum_{v\in X}s_v\ge e(X)\quad(X\subseteq V).
+\end{equation}
+Indeed, give every edge one unit to send to either endpoint as its tail,
+with vertex capacities $s_v$. A maximum integral assignment must cover
+every edge under the inequalities. Otherwise start at an unassigned edge,
+reach both endpoints, and from each reached vertex follow all edges assigned
+there to their other endpoints. A vertex with spare capacity would allow
+reassignment along a shortest such path. Hence every reached vertex is full
+and all edges assigned there are internal to the reached set, contradicting
+the inequality because the starting edge is also internal. Equality of
+totals fills all capacities. Necessity follows by counting tails.
+This tests a fixed vector by a flow and leaves a discrete choice of vector.
+
+\begin{lemma}\label{round}
+Let $k\ge4$ be an integer and $G$ a finite simple graph with $n>0$
+vertices and $m$ edges. Suppose that for every vertex set $X$ its edge cut satisfies
+$|\partial X|\ge 2k|X|(n-|X|)/n$ and at least $m\bmod k$ vertices have
+degree at least $2k+2$. Then the edges of $G$ partition into stars of $k$ or $k+1$ edges.
+\end{lemma}
+\begin{proof}
+Mark $m\bmod k$ such vertices. Round each half-degree down to the progression
+$k+1+k\mathbb Z_{\ge0}$ at marked vertices and $k\mathbb Z_{\ge0}$ elsewhere.
+The resulting sum is $m-pk$ for some integer $0\le p<n$, since it is
+congruent to $m$ and each loss is less than $k$. Add $k$ back at the $p$
+largest losses, breaking ties arbitrarily. The errors
+$b_v=s_v-\deg(v)/2$ now sum to zero and any two differ by at most $k$.
+Indeed the raised vertices had losses at least as large as the others.
+Consequently
+\[
+ -n\sum_{v\in X} b_v
+ =\sum_{v\in X,\,w\notin X}(b_w-b_v)
+ \le k|X|(n-|X|)\le n|\partial X|/2 .
+\]
+Since the half-degrees on $X$ sum to $e(X)+|\partial X|/2$, this proves
+\eqref{flow}.
+\end{proof}
+
+Hasanvand \cite[Corollary~3.11, p.~14]{Hasanvand} bounds the deviation
+from half-degree in modulo orientations under essential edge-connectivity
+and local degree conditions. Here an elementary cut estimate lets us apply
+Lemma~\ref{round} directly.
+
+For a complete multipartite graph of order $n$ and minimum degree $c$ the cut bound
+holds with $c$ in place of $2k$. Indeed, put $x=|X|$, let part $i$ have
+size $a_i$ and meet $X$ in $x_i$ vertices. With $\lambda=x/n$,
+\[
+ \sum_i x_i(a_i-x_i)
+ \le (n-c)\sum_i a_i (x_i/a_i)(1-x_i/a_i)
+ \le (n-c)n\lambda(1-\lambda)
+\]
+by concavity, since $\max a_i=n-c$ and we omit empty parts.
+Subtract this from $x(n-x)$.
+If $k\ge5$, $c\ge2k$ and $\sigma\ge k^2-1$, the marks are available.
+Either all degrees are at least $2k+2$, or a vertex of degree at most
+$2k+1$ has at least $2k$ neighbours of degree at least
+$k^2-2k-2\ge2k+2$. This proves the high-degree case.
+
+\section{Distributing edges across a part}
+Let $A$ be a largest part of size $a$, let $H=G-A$ have order $c$
+and $e$ edges, and let $b$ be the largest part size in $H$. Then
+\begin{equation}\label{sigma}
+ \delta(G)=c,\qquad \sigma(G)=a+2c-b\le a+2c-1.
+\end{equation}
+For a bipartite graph $K_{a,c}$ with $a\ge c$ assume just $a+c\ge k^2-1$.
+If either size belongs to $S$, orient all edges towards that part.
+Otherwise $a=qk+u$ with $q<u<k$, so $a<C$, $c\ge k$ and hence $c\ge k+1$.
+Also $c\ge k^2-1-((u-1)k+u)$, whence
+\[
+ uc\ge C+((k+1)u-k)(k-1-u)\ge C .
+\]
+Write $uc$ as a sum of $k$'s and $(k+1)$'s. There are at most $uc/k\le a$
+summands. Give each to a distinct vertex of $A$ as its outdegree,
+taking successive blocks from a repeated cyclic list of the $c$ other
+vertices. No block repeats a vertex, and each vertex in that list receives
+exactly $u$ edges. Orient the remaining edges towards $A$, giving every
+vertex outside $A$ score $qk$. Conversely, $K_{C-1,k-1}$ has
+$\sigma=C-1+k-1=k^2-2$. Each vertex of its large part
+has degree $k-1$, forcing every opposite score to be $C-1$. This proves
+the sharp bipartite bound.
+
+\begin{lemma}\label{cyc}
+Let $k\ge4$ be an integer. Join every vertex of an independent set
+of size $a\ge1$ to every vertex of a disjoint complete multipartite graph
+with $c>0$ vertices and $e$ edges. Put $M=\lceil e/c\rceil$. For an integer $0\le d\le a$ set
+$w=cd+e$ and $p=\min(a,\lfloor w/k\rfloor)$. The resulting graph admits an edge
+partition into stars of $k$ or $k+1$ edges if
+\[
+ a-d\in k\mathbb Z_{\ge0}+(k+1)\mathbb Z_{\ge0},\qquad d+M\le p,\qquad w\le p\min(c,k+1).
+\]
+\end{lemma}
+\begin{proof}
+Call the independent set $A$ and the other graph $H$. Orient $H$ with scores $h_v\le M$. To see why this is possible, in
+any induced subgraph on $s>0$ vertices let its largest part have size $l$.
+Its edge count is at most $l(s-l)+\binom{s-l}{2}\le s(s-l)$.
+Adding a vertex contributes at least $s-l$ edges, so edges per vertex
+never decrease. Thus $e(X)\le M|X|$ in $H$ and the capacity argument
+above applies.
+
+Select $p$ vertices in $A$. For each $v$ in $H$ direct edges from the
+next $d+h_v$ selected vertices to $v$, continuing around a single cyclic
+list. The upper bound $p$ prevents repetition within a block.
+The $w$ positions give each selected vertex score $k$ or $k+1$ since
+$pk\le w\le p(k+1)$. If $p=0$, all blocks are empty.
+Direct the other cross edges into $A$, giving $v$ score $a-d$.
+\end{proof}
+
+For $k\ge9$ and $k<c<2k$, \eqref{sigma} and $\sigma\ge k^2-1$ give
+$a\ge k^2-4k+2\ge6k-7$. Choose $d=k+(a\bmod k)$, so $a-d$ is a
+nonnegative multiple of $k$. As $e/c\le(c-1)/2$, we have $M\le k-1$ and
+$e\ge kM-(k-1)$, since for $M>0$ we have $e>c(M-1)$.
+Hence $(c-k)d+e\ge kM$ and
+\[
+ k(d+M)\le w\le (2k-1)(3k-2)\le (6k-7)(k+1)\le a(k+1).
+\]
+Since $d+M\le3k-2\le a$, we get $d+M\le p$. If $p=\lfloor w/k\rfloor$
+then $w-pk<k\le d\le p$, and if $p=a$ the last display gives
+$w\le p(k+1)$ directly. Lemma~\ref{cyc} applies.
+
+\section{A part near the conductor}
+Assume from now on there are at least three parts and $\sigma\ge k^2-1$.
+Then $H$ is connected. Suppose $a\ge C-k$. Direct all cross edges
+into $A$. If $a\ge C$ this works with any orientation of $H$.
+
+For $C-k\le a\le C-2$ we need only avoid the positive score
+$g=C-1-a$ throughout $H$, and \eqref{sigma} gives $2c\ge k+2$.
+If $c=3$, then $k=4$, $a=10$ and $b=1$ by \eqref{sigma}.
+This is $K_{10,1,1,1}$, listed in \cite[Table~2, p.~8]{Lee}.
+Its minimum sum is $15$. Each vertex in $A$ has degree three, forcing
+every cross edge into $A$. Each triangle vertex therefore needs internal
+score zero or two to avoid total score eleven. Three edges cannot have
+an even total score. We may now take $c\ge4$.
+In a connected graph we can prescribe score parities with sum congruent
+to the edge count modulo two. Orient edges outside a spanning tree
+arbitrarily, then orient the tree from the leaves inwards, meeting each
+parity when one edge remains. The total fixes the root parity.
+
+Prescribe everywhere the parity opposite to $g$. If the total is wrong,
+fix one vertex's score with the same parity as $g$ but different from $g$.
+This flips the total parity. Subtracting the contributions of all fixed
+edges now gives the correct parity sum for the remaining graph.
+For $g\ne1$ take a vertex outside a chosen
+edge and fix score $0$ or $1$ according to parity. Its deletion leaves
+a multipartite graph with an edge, hence connected. For $g=1$, a star
+can simply be oriented away from its centre. In a nonstar, deleting
+any vertex leaves an edge, since otherwise all the remaining vertices
+would form a single part. Some vertex has degree at least three, since
+a complete multipartite graph on at least four vertices with an edge and
+maximum degree two must be $K_{2,2}$ (each part has size at least $c-2$),
+whose even edge count would allow all even scores. Fix score three there.
+
+Finally let $a=C-1$. If $H$ has a cycle, orient it cyclically and direct
+each remaining vertex towards a neighbour closer to the cycle, completing
+the orientation arbitrarily. All scores in $H$ are positive as required.
+Otherwise $H$ is a star, since three parts give a triangle and two parts
+of size at least two give a quadrilateral. A leaf has degree $a+1=C$
+in $G$, so $c\ge k-1$. Equality gives Lee's
+$K_{C-1,k-2,1}$, treated below. For $c\ge k$, direct the centre towards $k-1$ marked leaves
+and all other leaves towards the centre. Reverse the cross edges from
+the centre and the marked leaves to one fixed vertex of $A$. That vertex
+has score $k$, the centre $a+k-2\ge C$, the marked leaves $C-2$
+and the other leaves $C$. This finishes the large-part case.
+
+\section{Completion of the proof}
+Suppose a nondecomposable graph satisfying the bound in Theorem~\ref{main}
+exists outside the two stated families. Choose one of least order for fixed $k$. We may assume
+$a<C-k$ and at least three parts. A vertex of degree in $S$ can be
+deleted whenever the remaining graph retains the threshold, since all
+restored edges can point away from that vertex. Deletion cannot produce
+an excluded graph, as both have a part of size at least $C-k$.
+
+For $k=4$ we have $a\le7$. If $n\ge16$, all degrees are at least nine,
+so every deletion retains the threshold. Every degree would therefore
+be eleven, the only gap above eight. All parts would have equal size
+$l=n-11\ge5$ and $(r-1)l=11$ for $r\ge3$ parts, which is impossible.
+For $k\ge5$, the high-degree argument gives $c<2k$, while $c\le k$
+would force $a\ge k^2-2k$ by \eqref{sigma}. The cyclic argument for
+$k\ge9$ thus leaves only $5\le k\le8$ and $k<c<2k$.
+
+The appendix enumerates descending lists of positive part sizes under
+these bounds and \eqref{sigma}. The counts after each restriction are
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$k$&4&5&6&7&8\\
+\midrule
+At least three parts, threshold met&411&240&649&1589&3588\\
+No admissible deletion&45&88&187&372&703\\
+Also outside Lemma~\ref{cyc}&12&15&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row the appendix gives scores in $S$. To check \eqref{flow},
+sort the scores within each part and add $0,1,2,\ldots$ in order,
+starting afresh in each part. Sort all adjusted scores as $z_1,\dots,z_n$.
+We test $\sum_{i\le j}z_i\ge\binom j2$ for every $j$, with equality at $n$.
+Indeed a set meeting the parts in $t_i$ vertices spans
+$\binom j2-\sum_i\binom{t_i}2$ edges when $\sum_i t_i=j$.
+Taking the cheapest $t_i$ scores in each part and adding
+$\sum_i\binom{t_i}2$ gives a sum of $j$ adjusted scores.
+The tests therefore suffice and equality gives the exact total.
+This excludes every minimum counterexample.
+
+For sharpness take Lee's $K_{C-1,k-2,1}$ \cite[Proposition 4.6, p.~10]{Lee}.
+Its minimum adjacent sum is $k^2-1$. The first part has degree $k-1$
+and hence score zero throughout. Every vertex of the second part must
+send its edge to the singleton to escape score $C-1$, leaving the
+singleton itself with that forbidden score. This proves Theorem~\ref{main}.
+
+\begin{corollary}
+For every integer $k\ge4$, the least integer bound on the minimum
+adjacent degree sum guaranteeing a partition of the edges into stars
+of $k$ or $k+1$ edges is $k^2$ for finite simple complete multipartite
+graphs with edges and $k^2-1$ for complete bipartite graphs with edges.
+At minimum adjacent sum $k^2-1$, three is the least number of parts
+in a complete multipartite graph without such a partition.
+\end{corollary}
+\begin{proof}
+Both exceptions have sum $k^2-1$, and the first has three parts.
+The bipartite obstruction in Section~3 has sum $k^2-2$.
+\end{proof}
+
+\section{Scope of the result}
+Theorem~\ref{main} answers the multipartite question in \cite[\S\S5--6]{Lee}.
+For general graphs, \eqref{flow} tests a specified score vector.
+Choosing that vector and determining the least sufficient degree sum
+for general graphs lie outside the classification.
+
+\paragraph{Formal scope.}
+{\raggedright
+In \href{https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/LeeThreshold.lean}{\texttt{LeeThreshold.lean}},
+\texttt{leeQuestion6i} proves the multipartite sufficiency at $k^2$ on
+arbitrary finite vertex types, and
+\texttt{Finite.sharpness\_tripartite} gives Lee's obstruction for $k\ge3$.
+In \href{https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/Orientations.lean}{\texttt{Orientations.lean}},
+\texttt{starDecomposition\_completeBipartite} gives bipartite sufficiency
+and \texttt{exists\_orientation\_outdegree\_iff} gives \eqref{flow}
+for prescribed scores. The latter file also proves the star-orientation equivalence
+(\texttt{starDecomposition\_iff\_orientation}).
+
+For the same bound $k^2$, \href{https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/HighDegree.lean}{\texttt{HighDegree.lean}} treats minimum degree
+at least $2k$ for $k\ge5$, \href{https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/LowDegree.lean}{\texttt{LowDegree.lean}} treats a vertex of degree
+strictly between $k$ and $2k$ for $k\ge9$, and \href{https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/LargePart.lean}{\texttt{LargePart.lean}} gives the
+parity and exceptional-size arguments. \href{https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/FiniteReduction.lean}{\texttt{FiniteReduction.lean}} reduces
+the remaining cases to finite lists and \href{https://github.com/the-omega-institute/trureturing/blob/f6d6a7e11b5d914e9591a32f5f6f939bc32496c7/D5/S3/Combinatorics/Graph/StarDecompositions/ScoreChecker.lean}{\texttt{ScoreChecker.lean}} proves
+the score test sound. The classification at $k^2-1$, the bipartite lower
+bound and the general forms of Lemmas~\ref{round} and~\ref{cyc} have
+written proofs here. Appendix~A checks the finite cases for the classification.\par}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Hakimi} S.~L. Hakimi, On the degrees of the vertices of a directed graph,
+\emph{J. Franklin Inst.} \textbf{279} (1965), 290--308.
+\href{https://doi.org/10.1016/0016-0032(65)90340-6}{doi:10.1016/0016-0032(65)90340-6}.
+\bibitem{Hasanvand} M. Hasanvand, Modulo orientations with bounded out-degrees,
+16 May 2022. \href{https://arxiv.org/pdf/1702.07039v3}{arXiv:1702.07039v3}.
+\bibitem{Lee} J. Lee, Star decomposition of complete multipartite graphs,
+17 November 2026. \href{https://arxiv.org/pdf/2611.24973v1}{arXiv:2611.24973v1}.
+\bibitem{Moon} J.~W. Moon, On the Score Sequence of an N-Partite Tournament,
+\emph{Canad. Math. Bull.} \textbf{5} (1962), 51--58.
+\href{https://doi.org/10.4153/CMB-1962-008-9}{doi:10.4153/CMB-1962-008-9}.
+\end{thebibliography}
+
+\smallskip
+{\small\noindent Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).\par}
+
+\clearpage
+\appendix
+\section{Finite verification}
+The following Python 3 code uses integer arithmetic. Run it with assertions
+enabled. Each word gives one graph, with a dot between parts and one
+hexadecimal digit per vertex for its score ($\mathtt{A}=10$). The part
+sizes are thus the lengths of the blocks. A zero left by deletion does
+not affect the two largest sizes. The variable \texttt{v} is the excess of
+each adjusted prefix over the number of pairs in it.
+\small
+\begin{verbatim}
+def partitions(n, cap):
+    if n == 0:
+        yield ()
+    for b in range(1, min(n, cap)+1):
+        for t in partitions(n-b, b):
+            yield (b,) + t
+
+def domain(k):
+    if k == 4:
+        for n in range(1, 16):
+            yield from partitions(n, 7)
+    else:
+        for c in range(k+1, 2*k):
+            for t in partitions(c, c):
+                for a in range(t[0], k*(k-2)):
+                    yield (a,) + t
+
+def sigma(t):
+    return 2*sum(t) - t[0] - t[1]
+
+def good(x, k):
+    return x % k <= x // k
+
+def delete(t, k):
+    for i, b in enumerate(t):
+        u = sorted(t[:i] + (b-1,) + t[i+1:], reverse=True)
+        if good(sum(t)-b, k) and sigma(u) >= k*k-1:
+            return True
+    return False
+
+def cycle(t, k):
+    a, c = t[0], sum(t[1:])
+    e = (c*c - sum(b*b for b in t[1:])) // 2
+    M = (e+c-1) // c
+    for d in range(a+1):
+        w = c*d + e
+        p = min(w//k, a)
+        if good(a-d,k) and d+M <= p and w <= p*min(c,k+1):
+            return True
+    return False
+
+\end{verbatim}
+\newpage
+\subsection*{Scores and prefix sums}
+Continue the same program with the following lists. For instance, the word
+\texttt{04.4.4.4.4.5.5.5} gives scores zero and four in the part of
+size two. The seven singletons contribute four fours and three fives.
+The sum is $35=\binom92-1$. The first block contributes zero and five
+to the adjusted list, so its total is $36$.
+
+\begin{verbatim}
+cards = {
+ 4: """4.4.4.4.4.4.4.4.4 5.5.5.5.5.5.5.5.5.5.8.8 04.4.4.4.4.5.5.5
+ 44.44.44.4.4.5.5 44.44.44.44.4.5 44.44.44.44.44
+ 444.4.4.4.4.4.5.5 444.44.4.4.4.4.5 444.44.44.4.4.4
+ 044.44.44.55.5 444.444.444.5.5 444.444.444.45""",
+ 5: """5555566.6.6.6.6.6.6.6.A.A 55555566.6.6.6.6.6.6.A.A.A
+ 55555556.66.6.6.6.6.A.A.A 55555555.66.66.6.6.A.A.A
+ 55555555.56.66.66.A.A.A 55555566.66.66.66.6A.A
+ 555555555.66.66.6.A.A.A.A 555555555.56.66.6A.A.A.A
+ 555555566.66.66.66.AA.A 555555555.566.6.6.A.A.A.A
+ 555555555.556.66.A.A.A.A 555555556.666.66.6A.A.A
+ 555555555.666.66.6A.AA 555555555.666.666.A.A.A
+ 555555555.566.666.AA.A"""}
+
+for k in range(4, 9):
+    T = {t for t in domain(k) if len(t) >= 3 and sigma(t) >= k*k-1}
+    U = {t for t in T if not delete(t,k)}
+    R = {t for t in U if not cycle(t,k)}
+    for word in cards.get(k, "").split():
+        rows = word.split(".")
+        R.remove(tuple(map(len, rows)))
+        z = []
+        for row in rows:
+            for i, x in enumerate(sorted(int(h,16) for h in row)):
+                assert good(x,k)
+                z.append(x+i)
+        v = 0
+        for j, x in enumerate(sorted(z)):
+            v += x-j
+            assert v >= 0
+        assert v == 0
+    assert not R
+    print(k, len(T), len(U), len(cards.get(k,"").split()))
+\end{verbatim}
+\end{document}
