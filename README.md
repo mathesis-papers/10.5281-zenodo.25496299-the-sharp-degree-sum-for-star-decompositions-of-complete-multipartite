@@ -5,13 +5,15 @@
 We answer Juho Lee’s question (arXiv:2611.24973v1, §6(i), p. 12) affirmatively by orienting complete multipartite graphs with adjacent degree sums at least k² to obtain star decompositions with sizes k and k+1 for every integer k ≥ 4. We classify all failures one unit below this threshold. Lee’s tripartite example is the only one for k ≥ 5, and his table for k = 4 gives the sole additional graph. The proof combines half-degree rounding, cyclic allocation, parity and a finite check.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25496300](https://doi.org/10.5281/zenodo.25496300)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25496299](https://doi.org/10.5281/zenodo.25496299)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [lee-2026-multipartite-star-decomposition](https://mathesis-omega-research.apps.chrono-ai.fun/papers/lee-2026-multipartite-star-decomposition?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). The sharp degree sum for star decompositions of complete multipartite graphs. An answer to Juho Lee’s question. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/lee-2026-multipartite-star-decomposition?version=1
+Haobo Ma, Wenlin Zhang (2026). The sharp degree sum for star decompositions of complete multipartite graphs. An answer to Juho Lee’s question. Mathesis, version 1. https://doi.org/10.5281/zenodo.25496300
 
 ## Statement progress
 
